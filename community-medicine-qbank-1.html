@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Community Medicine – Repeated Questions Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0A1A;
+    --card-bg: linear-gradient(135deg, #FFFBF6, #FFF4E8);
+    --orange: #FB923C;
+    --amber: #FBBF24;
+    --violet: #8B5CF6;
+    --cyan: #22D3EE;
+    --red: #EF4444;
+    --teal: #14B8A6;
+    --border: rgba(251,146,60,0.35);
+    --text-main: #1C1410;
+    --text-muted: #78716C;
+    --radius: 22px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── AMBIENT GLOWS ── */
+  .bg-glows {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .bg-glows span {
+    position: absolute; border-radius: 50%; filter: blur(120px);
+  }
+  .glow-1 { top:-10%; left:-10%; width:60%; height:60%; background: rgba(109,40,217,0.28); }
+  .glow-2 { top:20%; right:-15%; width:50%; height:50%; background: rgba(234,88,12,0.18); }
+  .glow-3 { bottom:-10%; left:20%; width:60%; height:40%; background: rgba(30,64,175,0.18); }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 680px; margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 48px 0 36px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 18px; border-radius: 999px;
+    border: 1px solid rgba(139,92,246,0.4);
+    background: rgba(139,92,246,0.12);
+    backdrop-filter: blur(8px);
+    margin-bottom: 20px;
+    animation: float 4s ease-in-out infinite;
+  }
+  .badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #A78BFA;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .badge-text {
+    font-family: 'Sora', sans-serif;
+    font-size: 10px; font-weight: 700;
+    color: #C4B5FD;
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 900; color: #fff;
+    line-height: 1.15; margin-bottom: 6px;
+  }
+  .header h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(17px, 3.5vw, 22px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #FB923C, #FBBF24);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+  .header p {
+    font-size: 13px; color: #9CA3AF;
+    max-width: 280px; margin: 0 auto 28px; line-height: 1.65;
+  }
+
+  /* ── STATS PILLS ── */
+  .stats-row {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 0;
+  }
+  .stat-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    font-size: 12px; font-weight: 600; color: #E5E7EB;
+  }
+  .stat-pill svg { opacity: 0.7; }
+  .stat-pill strong { color: #FB923C; }
+
+  /* ── TABS ── */
+  .tabs-section { margin: 32px 0 20px; }
+  .tabs-label {
+    font-size: 11px; font-weight: 700; color: #6B7280;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .tab-btn {
+    position: relative; padding: 14px 8px;
+    border-radius: 18px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    cursor: pointer; transition: all 0.25s ease;
+    text-align: center; overflow: hidden;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+  .tab-btn.active { border-color: transparent; }
+  .tab-btn.active::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.12;
+    border-radius: inherit;
+  }
+  .tab-15.active { background: linear-gradient(135deg, rgba(251,146,60,0.22), rgba(239,68,68,0.22)); border-color: rgba(251,146,60,0.5); }
+  .tab-5.active  { background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(124,58,237,0.22)); border-color: rgba(139,92,246,0.5); }
+  .tab-2.active  { background: linear-gradient(135deg, rgba(34,211,238,0.18), rgba(59,130,246,0.18)); border-color: rgba(34,211,238,0.45); }
+  .tab-icon {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 16px;
+  }
+  .tab-15 .tab-icon { background: linear-gradient(135deg,#FB923C,#EF4444); }
+  .tab-5  .tab-icon { background: linear-gradient(135deg,#8B5CF6,#7C3AED); }
+  .tab-2  .tab-icon { background: linear-gradient(135deg,#22D3EE,#3B82F6); }
+  .tab-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px; font-weight: 800; color: #fff; display: block;
+  }
+  .tab-count {
+    font-size: 11px; color: #9CA3AF; font-weight: 500; margin-top: 2px; display: block;
+  }
+
+  /* ── CONTROLS ── */
+  .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .search-wrap {
+    position: relative;
+  }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    opacity: 0.45; pointer-events: none;
+  }
+  .search-input {
+    width: 100%; padding: 13px 16px 13px 42px;
+    border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.07);
+    color: #fff; font-size: 14px; font-family: inherit;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+  .search-input::placeholder { color: #6B7280; }
+  .search-input:focus { border-color: rgba(251,146,60,0.55); background: rgba(255,255,255,0.1); }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 16px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: #9CA3AF; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .filter-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .filter-btn.active {
+    background: linear-gradient(135deg, #FB923C, #FBBF24);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 4px 14px rgba(251,146,60,0.35);
+  }
+
+  /* ── RESULTS LABEL ── */
+  .results-label {
+    font-size: 12px; color: #6B7280; margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .results-label strong { color: #FB923C; }
+
+  /* ── QUESTION CARDS ── */
+  .cards-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .qcard {
+    position: relative;
+    background: linear-gradient(135deg, #FFFBF6, #FFF4E8);
+    border-radius: var(--radius);
+    border: 1px solid rgba(251,146,60,0.3);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    animation: fadeUp 0.4s ease both;
+  }
+  .qcard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(251,146,60,0.2), 0 2px 8px rgba(0,0,0,0.14);
+  }
+  .qcard.expanded {
+    box-shadow: 0 8px 40px rgba(251,146,60,0.22), 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .qcard-accent { height: 4px; width: 100%; }
+  .accent-high   { background: linear-gradient(90deg, #FB923C, #EF4444); }
+  .accent-medium { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+  .accent-low    { background: linear-gradient(90deg, #34D399, #14B8A6); }
+
+  .qcard-body { padding: 18px 18px 16px; }
+  .qcard-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .qcard-left { flex: 1; min-width: 0; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 11px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; font-family: 'Sora', sans-serif;
+  }
+  .badge-high   { background: linear-gradient(90deg, #FB923C, #EF4444); color: #fff; }
+  .badge-medium { background: linear-gradient(90deg, #FBBF24, #F59E0B); color: #fff; }
+  .badge-low    { background: linear-gradient(90deg, #34D399, #14B8A6); color: #fff; }
+  .badge-repeat {
+    background: #FFF7ED; color: #C2410C;
+    border: 1px solid #FED7AA;
+  }
+  .badge-dot-inner { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.7); }
+
+  .qcard-topic {
+    font-size: 15px; font-weight: 600;
+    color: #1C1410; line-height: 1.4;
+    padding-right: 6px;
+  }
+
+  .expand-btn {
+    flex-shrink: 0; width: 36px; height: 36px;
+    border-radius: 14px; border: 1px solid #FED7AA;
+    background: #FFF7ED;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s ease, background 0.2s;
+    margin-top: 2px;
+  }
+  .expand-btn svg { transition: transform 0.3s ease; }
+  .qcard.expanded .expand-btn svg { transform: rotate(180deg); }
+
+  /* Year pills preview */
+  .years-preview { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .year-pill {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 11px; border-radius: 999px;
+    background: #fff; border: 1px solid #FED7AA;
+    color: #C2410C; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .year-more {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 11px; border-radius: 999px;
+    background: #FFF7ED; border: 1px solid #FED7AA;
+    color: #FB923C;
+  }
+
+  /* Expanded section */
+  .expanded-section {
+    display: none; overflow: hidden;
+  }
+  .expanded-section.open { display: block; }
+  .expanded-inner {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid #FDE8D0;
+    animation: expandIn 0.3s ease both;
+  }
+  .exp-label {
+    display: flex; align-items: center; gap: 7px;
+    margin-bottom: 10px;
+  }
+  .exp-label span {
+    font-size: 11px; font-weight: 700; color: #9CA3AF;
+    text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .years-all { display: flex; flex-wrap: wrap; gap: 6px; }
+  .year-pill-exp {
+    font-size: 12px; font-weight: 700;
+    padding: 6px 13px; border-radius: 12px;
+    background: linear-gradient(135deg, #FFF7ED, #FFFBEB);
+    border: 1px solid #FED7AA; color: #C2410C;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .insight-bar {
+    margin-top: 12px; padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #FFF7ED, #FFFBEB);
+    border: 1px solid #FDE8D0;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .insight-bar span { font-size: 12px; color: #57534E; font-weight: 500; }
+  .insight-bar strong { color: #EA580C; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center; padding: 60px 20px;
+    color: #6B7280;
+  }
+  .empty-state div { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* Stagger cards */
+  .qcard:nth-child(1)  { animation-delay: 0.02s; }
+  .qcard:nth-child(2)  { animation-delay: 0.05s; }
+  .qcard:nth-child(3)  { animation-delay: 0.08s; }
+  .qcard:nth-child(4)  { animation-delay: 0.11s; }
+  .qcard:nth-child(5)  { animation-delay: 0.14s; }
+  .qcard:nth-child(6)  { animation-delay: 0.17s; }
+  .qcard:nth-child(7)  { animation-delay: 0.20s; }
+  .qcard:nth-child(8)  { animation-delay: 0.23s; }
+  .qcard:nth-child(9)  { animation-delay: 0.26s; }
+  .qcard:nth-child(10) { animation-delay: 0.29s; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<div class="bg-glows">
+  <span class="glow-1"></span>
+  <span class="glow-2"></span>
+  <span class="glow-3"></span>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge-pill">
+      <span class="badge-dot"></span>
+      <span class="badge-text">BHMS Exam Prep</span>
+    </div>
+    <h1>Community Medicine</h1>
+    <h2>Repeated Questions Bank</h2>
+    <p>Curated from past exam papers — sorted by frequency to maximise your score.</p>
+
+    <div class="stats-row">
+      <div class="stat-pill">
+        <svg width="13" height="13" fill="none" stroke="#FB923C" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span><strong id="stat-topics">0</strong> topics</span>
+      </div>
+      <div class="stat-pill">
+        <svg width="13" height="13" fill="none" stroke="#8B5CF6" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span><strong id="stat-repeats">0</strong> total appearances</span>
+      </div>
+      <div class="stat-pill">
+        <svg width="13" height="13" fill="none" stroke="#22D3EE" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>2009–2023 papers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-section">
+    <p class="tabs-label">Select Question Type</p>
+    <div class="tabs">
+      <button class="tab-btn tab-15 active" onclick="setTab('15')">
+        <div class="tab-icon">🏆</div>
+        <span class="tab-title">15 Marks</span>
+        <span class="tab-count" id="count-15">— topics</span>
+      </button>
+      <button class="tab-btn tab-5" onclick="setTab('5')">
+        <div class="tab-icon">⭐</div>
+        <span class="tab-title">5 Marks</span>
+        <span class="tab-count" id="count-5">— topics</span>
+      </button>
+      <button class="tab-btn tab-2" onclick="setTab('2')">
+        <div class="tab-icon">📖</div>
+        <span class="tab-title">2 Marks</span>
+        <span class="tab-count" id="count-2">— topics</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" oninput="renderCards()" />
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <!-- RESULTS LABEL -->
+  <p class="results-label" id="resultsLabel"></p>
+
+  <!-- CARDS -->
+  <div class="cards-list" id="cardsList"></div>
+
+</div>
+
+<script>
+// ── DATA ──
+const DATA = {
+  "15": [
+    { topic: "Epidemiology – Definition, Principles, Uses & Scope", repeats: 9, priority: "High", years: ["2009","2010","2012","2013","2015","2017","2018","2020","2022"] },
+    { topic: "Nutrition – Deficiency Diseases, Assessment & Prevention", repeats: 8, priority: "High", years: ["2009","2011","2013","2014","2016","2018","2020","2022"] },
+    { topic: "Primary Health Care – Concept, Principles & Levels", repeats: 8, priority: "High", years: ["2010","2012","2013","2015","2016","2018","2021","2023"] },
+    { topic: "National Health Programmes – TB, Malaria, AIDS, Leprosy", repeats: 7, priority: "High", years: ["2010","2012","2014","2016","2017","2019","2022"] },
+    { topic: "Communicable Diseases – Chain of Infection & Control", repeats: 7, priority: "High", years: ["2009","2011","2013","2015","2017","2020","2022"] },
+    { topic: "Environmental Health – Water, Air & Sanitation", repeats: 6, priority: "High", years: ["2010","2012","2015","2017","2019","2021"] },
+    { topic: "Maternal & Child Health – MCH Services & Programmes", repeats: 6, priority: "High", years: ["2011","2013","2016","2018","2020","2022"] },
+    { topic: "Biostatistics – Types, Uses & Application in Medicine", repeats: 5, priority: "Medium", years: ["2010","2014","2016","2019","2022"] },
+    { topic: "Health Education – Methods, Principles & Mass Communication", repeats: 5, priority: "Medium", years: ["2011","2013","2017","2020","2023"] },
+    { topic: "Occupational Health – Hazards, Diseases & Prevention", repeats: 4, priority: "Medium", years: ["2012","2015","2018","2021"] },
+    { topic: "Family Planning – Methods, Programmes & Demography", repeats: 4, priority: "Medium", years: ["2013","2016","2019","2022"] },
+    { topic: "Hospital Administration & Health Management", repeats: 3, priority: "Medium", years: ["2014","2018","2021"] },
+    { topic: "International Health – WHO, UNICEF & Global Agencies", repeats: 3, priority: "Medium", years: ["2015","2019","2022"] },
+    { topic: "Homoeopathy in National Health System & AYUSH Policy", repeats: 2, priority: "Low", years: ["2019","2022"] },
+    { topic: "Community Diagnosis & Social Surveys", repeats: 2, priority: "Low", years: ["2018","2021"] },
+    { topic: "Urbanisation & Rural Health Problems", repeats: 1, priority: "Low", years: ["2020"] },
+  ],
+  "5": [
+    { topic: "Modes of Transmission of Communicable Diseases", repeats: 11, priority: "High", years: ["2009","2010","2011","2012","2013","2014","2015","2016","2017","2019","2022"] },
+    { topic: "Immunisation Schedule – National Immunisation Programme", repeats: 10, priority: "High", years: ["2009","2010","2011","2013","2014","2016","2017","2018","2020","2022"] },
+    { topic: "Vital Statistics – Birth Rate, Death Rate & Indices", repeats: 9, priority: "High", years: ["2009","2011","2012","2014","2015","2017","2019","2020","2022"] },
+    { topic: "Malnutrition – Types, Causes & Management", repeats: 9, priority: "High", years: ["2010","2011","2013","2014","2016","2017","2019","2021","2023"] },
+    { topic: "Safe Drinking Water – Purification & Standards", repeats: 8, priority: "High", years: ["2009","2010","2012","2014","2016","2018","2020","2022"] },
+    { topic: "Disinfection & Sterilisation – Methods & Applications", repeats: 7, priority: "High", years: ["2010","2012","2013","2015","2017","2019","2022"] },
+    { topic: "Air Pollution – Sources, Effects & Control", repeats: 7, priority: "High", years: ["2011","2012","2014","2016","2017","2020","2022"] },
+    { topic: "Refuse & Sewage Disposal Methods", repeats: 7, priority: "High", years: ["2009","2011","2013","2015","2016","2019","2021"] },
+    { topic: "Epidemiology of Tuberculosis & DOTS Programme", repeats: 6, priority: "High", years: ["2010","2012","2014","2016","2018","2022"] },
+    { topic: "Antenatal Care & Safe Motherhood", repeats: 6, priority: "High", years: ["2011","2013","2015","2017","2020","2022"] },
+    { topic: "School Health – Programme & Services", repeats: 6, priority: "High", years: ["2009","2012","2015","2017","2019","2021"] },
+    { topic: "Epidemiology of Malaria – Life Cycle & Control", repeats: 5, priority: "Medium", years: ["2010","2013","2016","2019","2022"] },
+    { topic: "Epidemiology of HIV/AIDS – Prevention & NACP", repeats: 5, priority: "Medium", years: ["2011","2014","2017","2020","2023"] },
+    { topic: "Epidemic Investigation – Steps & Outbreak Control", repeats: 5, priority: "Medium", years: ["2010","2013","2016","2018","2021"] },
+    { topic: "Fluorosis – Causes, Prevention & Defluoridation", repeats: 4, priority: "Medium", years: ["2012","2015","2019","2022"] },
+    { topic: "Occupational Diseases – Pneumoconiosis, Silicosis", repeats: 4, priority: "Medium", years: ["2013","2016","2018","2021"] },
+    { topic: "Case Finding & Contact Tracing in Leprosy / TB", repeats: 4, priority: "Medium", years: ["2011","2015","2018","2021"] },
+    { topic: "Social Security Schemes – ESI, Mediclaim, Ayushman", repeats: 3, priority: "Medium", years: ["2015","2018","2022"] },
+    { topic: "Concept of Disease – Natural History & Prevention Levels", repeats: 3, priority: "Medium", years: ["2014","2018","2021"] },
+    { topic: "Food Adulteration – Detection & Legal Provisions", repeats: 3, priority: "Medium", years: ["2015","2019","2022"] },
+    { topic: "Housing & Health – Standards & Ventilation", repeats: 3, priority: "Medium", years: ["2013","2017","2020"] },
+    { topic: "Geriatric Health – Problems & Care of Elderly", repeats: 2, priority: "Low", years: ["2018","2021"] },
+    { topic: "Epidemiology of Filariasis & Control", repeats: 2, priority: "Low", years: ["2016","2020"] },
+    { topic: "Population Explosion – Causes & Control", repeats: 2, priority: "Low", years: ["2017","2021"] },
+    { topic: "Community Mental Health Services", repeats: 2, priority: "Low", years: ["2019","2022"] },
+    { topic: "Accidents & Injuries – Prevention & First Aid", repeats: 1, priority: "Low", years: ["2021"] },
+  ],
+  "2": [
+    { topic: "Define Epidemiology", repeats: 9, priority: "High", years: ["2009","2010","2011","2012","2013","2015","2017","2019","2022"] },
+    { topic: "Incubation Period", repeats: 8, priority: "High", years: ["2009","2010","2012","2013","2015","2016","2019","2022"] },
+    { topic: "Herd Immunity", repeats: 8, priority: "High", years: ["2010","2011","2012","2014","2016","2018","2020","2022"] },
+    { topic: "Infant Mortality Rate", repeats: 8, priority: "High", years: ["2009","2011","2013","2015","2017","2019","2021","2023"] },
+    { topic: "Zoonoses – Definition & Examples", repeats: 7, priority: "High", years: ["2009","2010","2013","2015","2016","2019","2022"] },
+    { topic: "Chlorination of Water – Types & Standards", repeats: 7, priority: "High", years: ["2010","2011","2013","2015","2017","2019","2022"] },
+    { topic: "Maternal Mortality Rate", repeats: 7, priority: "High", years: ["2009","2012","2014","2016","2018","2020","2022"] },
+    { topic: "Vaccine – Types & Cold Chain", repeats: 6, priority: "High", years: ["2010","2012","2014","2016","2019","2022"] },
+    { topic: "Seropositivity & Window Period (HIV)", repeats: 6, priority: "High", years: ["2011","2013","2015","2017","2020","2022"] },
+    { topic: "Demography – Definition & Uses", repeats: 6, priority: "High", years: ["2009","2012","2015","2017","2019","2022"] },
+    { topic: "Prevalence & Incidence Rates", repeats: 5, priority: "Medium", years: ["2011","2014","2016","2019","2022"] },
+    { topic: "Morbidity & Mortality – Indices", repeats: 5, priority: "Medium", years: ["2010","2013","2016","2018","2021"] },
+    { topic: "Primary, Secondary, Tertiary Prevention", repeats: 5, priority: "Medium", years: ["2012","2014","2017","2020","2022"] },
+    { topic: "BCG Vaccine & Tuberculin Test", repeats: 5, priority: "Medium", years: ["2011","2013","2016","2018","2021"] },
+    { topic: "Life Expectancy at Birth", repeats: 4, priority: "Medium", years: ["2013","2016","2019","2022"] },
+    { topic: "PHC – Components & Functions", repeats: 4, priority: "Medium", years: ["2012","2015","2018","2021"] },
+    { topic: "Disinfectants vs Antiseptics", repeats: 4, priority: "Medium", years: ["2011","2014","2017","2020"] },
+    { topic: "Random Sampling Methods", repeats: 4, priority: "Medium", years: ["2013","2016","2019","2022"] },
+    { topic: "Carrier – Types & Significance", repeats: 3, priority: "Medium", years: ["2015","2018","2021"] },
+    { topic: "Endemicity, Epidemicity & Pandemicity", repeats: 3, priority: "Medium", years: ["2014","2017","2020"] },
+    { topic: "Oral Rehydration Therapy (ORT)", repeats: 3, priority: "Medium", years: ["2013","2017","2020"] },
+    { topic: "Anopheles Mosquito – Breeding & Control", repeats: 3, priority: "Medium", years: ["2015","2018","2022"] },
+    { topic: "Notifiable Diseases – List & Importance", repeats: 3, priority: "Medium", years: ["2016","2019","2022"] },
+    { topic: "Balanced Diet – Components & Recommended Intake", repeats: 3, priority: "Medium", years: ["2014","2017","2021"] },
+    { topic: "Surveillance of Communicable Diseases", repeats: 2, priority: "Low", years: ["2018","2021"] },
+    { topic: "Refuse – Types & Disposal", repeats: 2, priority: "Low", years: ["2017","2020"] },
+    { topic: "Food Poisoning – Causes & Management", repeats: 2, priority: "Low", years: ["2019","2022"] },
+    { topic: "Census – Definition & Importance", repeats: 2, priority: "Low", years: ["2018","2022"] },
+    { topic: "Pasteurisation of Milk", repeats: 2, priority: "Low", years: ["2017","2021"] },
+    { topic: "Fluoride in Drinking Water – Safe Limits", repeats: 1, priority: "Low", years: ["2021"] },
+  ]
+};
+
+const FILTERS = ["All", "6+", "4–5", "3×", "1–2"];
+
+let activeTab = "15";
+let activeFilter = "All";
+
+// ── INIT ──
+function init() {
+  // Set counts
+  document.getElementById('count-15').textContent = DATA['15'].length + ' topics';
+  document.getElementById('count-5').textContent  = DATA['5'].length  + ' topics';
+  document.getElementById('count-2').textContent  = DATA['2'].length  + ' topics';
+
+  // Stats
+  const allTopics = Object.values(DATA).flat();
+  animCount('stat-topics', allTopics.length);
+  animCount('stat-repeats', allTopics.reduce((s,t) => s + t.repeats, 0));
+
+  // Render filters
+  renderFilters();
+  renderCards();
+}
+
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  let val = 0;
+  const step = Math.ceil(target / 40);
+  const t = setInterval(() => {
+    val = Math.min(val + step, target);
+    el.textContent = val;
+    if (val >= target) clearInterval(t);
+  }, 25);
+}
+
+// ── TABS ──
+function setTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.tab-' + tab).classList.add('active');
+  activeFilter = 'All';
+  renderFilters();
+  renderCards();
+}
+
+// ── FILTERS ──
+function renderFilters() {
+  const container = document.getElementById('filters');
+  container.innerHTML = '';
+  FILTERS.forEach(f => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (f === activeFilter ? ' active' : '');
+    btn.textContent = f;
+    btn.onclick = () => { activeFilter = f; renderFilters(); renderCards(); };
+    container.appendChild(btn);
+  });
+}
+
+function matchFilter(repeats, filter) {
+  if (filter === 'All') return true;
+  if (filter === '6+')  return repeats >= 6;
+  if (filter === '4–5') return repeats >= 4 && repeats <= 5;
+  if (filter === '3×')  return repeats === 3;
+  if (filter === '1–2') return repeats <= 2;
+  return true;
+}
+
+// ── CARDS ──
+function renderCards() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const items = DATA[activeTab].filter(item => {
+    return item.topic.toLowerCase().includes(search) && matchFilter(item.repeats, activeFilter);
+  });
+
+  const list = document.getElementById('cardsList');
+  list.innerHTML = '';
+
+  const label = document.getElementById('resultsLabel');
+  const total = items.reduce((s,t) => s + t.repeats, 0);
+  label.innerHTML = `Showing <strong>${items.length}</strong> topics · <strong>${total}</strong> total exam appearances`;
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div>🔍</div><p>No topics match your search. Try different keywords.</p></div>`;
+    return;
+  }
+
+  items.forEach((item, i) => {
+    list.appendChild(buildCard(item, i));
+  });
+}
+
+function buildCard(item, index) {
+  const div = document.createElement('div');
+  div.className = 'qcard';
+  div.style.animationDelay = (index * 0.04) + 's';
+
+  const accentClass = { High: 'accent-high', Medium: 'accent-medium', Low: 'accent-low' }[item.priority];
+  const badgeClass  = { High: 'badge-high',  Medium: 'badge-medium',  Low: 'badge-low'  }[item.priority];
+  const insightText = item.priority === 'High' ? 'Must prepare!' : item.priority === 'Medium' ? 'Important topic.' : 'Review once.';
+
+  // Year pills (preview: max 4)
+  const previewYears = item.years.slice(0, 4).map(y =>
+    `<span class="year-pill">${y}</span>`
+  ).join('');
+  const moreHtml = item.years.length > 4
+    ? `<span class="year-more">+${item.years.length - 4} more</span>`
+    : '';
+
+  // All years (expanded)
+  const allYears = item.years.map(y =>
+    `<span class="year-pill-exp">${y}</span>`
+  ).join('');
+
+  div.innerHTML = `
+    <div class="qcard-accent ${accentClass}"></div>
+    <div class="qcard-body">
+      <div class="qcard-header">
+        <div class="qcard-left">
+          <div class="badges">
+            <span class="badge ${badgeClass}">
+              <span class="badge-dot-inner"></span>
+              ${item.priority}
+            </span>
+            <span class="badge badge-repeat">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              ${item.repeats}× repeated
+            </span>
+          </div>
+          <p class="qcard-topic">${item.topic}</p>
+        </div>
+        <div class="expand-btn">
+          <svg width="15" height="15" fill="none" stroke="#FB923C" stroke-width="2.5" viewBox="0 0 24 24">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="years-preview">
+        ${previewYears}${moreHtml}
+      </div>
+
+      <div class="expanded-section">
+        <div class="expanded-inner">
+          <div class="exp-label">
+            <svg width="13" height="13" fill="none" stroke="#FB923C" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>All Appeared Years</span>
+          </div>
+          <div class="years-all">${allYears}</div>
+          <div class="insight-bar">
+            <svg width="15" height="15" fill="none" stroke="#FB923C" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span>Appeared in <strong>${item.repeats} exam papers</strong> — ${insightText}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  div.addEventListener('click', () => {
+    const exp = div.querySelector('.expanded-section');
+    const isOpen = exp.classList.contains('open');
+    exp.classList.toggle('open', !isOpen);
+    div.classList.toggle('expanded', !isOpen);
+    // Toggle years preview visibility
+    div.querySelector('.years-preview').style.display = isOpen ? 'flex' : 'none';
+  });
+
+  return div;
+}
+
+init();
+</script>
+</body>
+</html>
